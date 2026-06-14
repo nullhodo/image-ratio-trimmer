@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Image Ratio Trimmer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.js"></script>
+
+    <link rel="stylesheet" href="/src/styles.css" />
+    <script type="module" src="/src/main.ts" defer></script>
+</head>
+<body>
+    <div id="app">
+        <header id="toolbar" class="hidden">
+            <div class="ratio-selectors">
+                <button data-ratio="1" class="ratio-btn">1:1</button>
+                <button data-ratio="1.3333333333333333" class="ratio-btn">4:3</button>
+                <button data-ratio="1.7777777777777777" class="ratio-btn">16:9</button>
+            </div>
+            <button id="save-btn" class="primary-btn">画像を保存</button>
+        </header>
+
+        <main>
+            <div id="drop-zone">
+                <p>画像をここにドラッグ＆ドロップ</p>
+            </div>
+            <div id="editor-container" class="hidden">
+                <img id="image-element" src="" alt="編集用画像">
+            </div>
+        </main>
+    </div>
+</body>
+</html>

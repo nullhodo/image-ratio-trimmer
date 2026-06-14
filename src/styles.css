@@ -1,0 +1,122 @@
+:root {
+    --bg-color: #ffffff;
+    --text-color: #333333;
+    --border-color: #cccccc;
+    --primary-color: #0078d4;
+    --hover-bg: #f0f0f0;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-color: #202020;
+        --text-color: #ffffff;
+        --border-color: #444444;
+        --primary-color: #4cc2ff;
+        --hover-bg: #333333;
+    }
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Zen Maru Gothic', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+#app {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 20px;
+    background-color: var(--bg-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+header.hidden {
+    display: none;
+}
+
+.ratio-selectors button, #save-btn {
+    font-family: inherit;
+    padding: 8px 16px;
+    margin-right: 8px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.ratio-selectors button.active {
+    background-color: var(--primary-color);
+    color: #fff;
+    border-color: var(--primary-color);
+}
+
+.ratio-selectors button:hover:not(.active) {
+    background-color: var(--hover-bg);
+}
+
+#save-btn {
+    background-color: var(--primary-color);
+    color: #fff;
+    border-color: var(--primary-color);
+    font-weight: 700;
+}
+
+main {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+}
+
+#drop-zone {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    bottom: 20px;
+    border: 3px dashed var(--border-color);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: var(--border-color);
+    transition: all 0.2s ease;
+}
+
+#drop-zone.dragover {
+    border-color: var(--primary-color);
+    background-color: rgba(0, 120, 212, 0.1);
+    color: var(--primary-color);
+}
+
+#drop-zone.hidden {
+    display: none;
+}
+
+#editor-container {
+    width: 100%;
+    height: 100%;
+    background-color: #111;
+}
+
+#editor-container.hidden {
+    display: none;
+}
+
+#image-element {
+    display: block;
+    max-width: 100%;
+}
